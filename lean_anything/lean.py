@@ -17,14 +17,16 @@ def structure(name, fields, collection):
     lines = [f"structure {name} where"]
     for key, domain in fields.items():
         lines.append(f"  f_{key} : {typ[type(domain[0])]}")
-    lines += ["  deriving BEq, DecidableEq", "", f"def {collection} : List {name} := do"]
-    for key, domain in fields.items():
+    lines += ["  deriving BEq, DecidableEq", "", f"def {collection} : List {name} :="]
+    body = "[(⟨" + ", ".join("f_" + k for k in fields) + f"⟩ : {name})]"
+    for key, domain in reversed(list(fields.items())):
         if isinstance(domain, range):
             vals = f"(List.range {len(domain)}).map (fun n => Int.ofNat n + {literal(domain.start)})"
         else:
             vals = "[" + ", ".join(literal(x) for x in domain) + "]"
-        lines.append(f"  let f_{key} ← ({vals} : List {typ[type(domain[0])]})")
-    lines.append("  pure ⟨" + ", ".join("f_" + k for k in fields) + "⟩")
+        nested = "\n".join("  " + line for line in body.splitlines())
+        body = f"({vals} : List {typ[type(domain[0])]}).flatMap (fun f_{key} =>\n{nested})"
+    lines.extend("  " + line for line in body.splitlines())
     return lines
 
 

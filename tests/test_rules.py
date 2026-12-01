@@ -135,8 +135,10 @@ class RuleTests(unittest.TestCase):
     def test_lean_rejects_a_false_claim(self):
         m = Model(sample("http"))
         f = answer(m, sample("http", "query"))
-        f.statement = "false = true"
         with tempfile.TemporaryDirectory() as d:
+            valid = export(m, [f], Path(d) / "valid")
+            self.assertEqual(valid["status"], "verified", valid.get("diagnostic"))
+            f.statement = "false = true"
             report = export(m, [f], Path(d) / "false")
             self.assertEqual(report["status"], "verification_failed")
             self.assertIn("error", report["diagnostic"])
