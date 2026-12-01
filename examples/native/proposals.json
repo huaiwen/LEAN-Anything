@@ -9,7 +9,7 @@
         "standardB"
       ],
       "statement": "∀ p : Policy, ¬ (standardA p ∧ standardB p)",
-      "proof": "intro p h\nhave ha := h.1 80 (by decide)\nhave hb := h.2 80 (by decide)\nrw [ha] at hb\ncases hb"
+      "proof": "intro p h\nhave ha := h.1 80 (by show 80 ≤ 80; decide)\nhave hb := h.2 80 (by show 70 ≤ 80 ∧ 80 ≤ 80; decide)\nrw [ha] at hb\ncases hb"
     },
     {
       "name": "priorityFollows",

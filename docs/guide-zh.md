@@ -45,7 +45,7 @@ lean-anything audit out/finite.json -o out/finite-audit
 
 ## 接入其他文件格式
 
-文本 reader 接受任意扩展名的 UTF-8 文本。HTML 按文本块、Word 按正文段落、PDF 按带文本层的页读取。扫描件可先 OCR，再输入识别文本。自定义解析器可以将版面、表格、公式及条文编号映射为段落位置。Python 接口接受 `formalize(paths, reader=my_reader)`，reader 返回以下结构，每个 passage ID 全局唯一。
+文本 reader 接受任意扩展名的 UTF-8 文本。HTML 按文本块、Word 按正文段落、PDF 按带文本层的页读取。扫描件可先 OCR，再输入识别文本。自定义解析器可以将版面、表格、公式及条文编号映射为段落位置。命令行可通过 `--reader mypackage.readers:my_reader` 使用已安装的解析器。Python 接口接受 `formalize(paths, reader=my_reader)`，reader 返回以下结构，每个 passage ID 全局唯一。
 
 ```python
 [{"file": "standard.pdf", "sha256": digest, "passages": [

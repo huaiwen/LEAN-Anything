@@ -2,6 +2,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from importlib import import_module
 from zipfile import BadZipFile
 from xml.etree.ElementTree import ParseError
 
@@ -16,10 +17,25 @@ def load(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def load_reader(name):
+    from .documents import read_documents
+    if not name:
+        return read_documents
+    module, sep, func = name.partition(":")
+    if not module or not sep or not func:
+        raise ValueError("A reader entry point uses module:function")
+    try:
+        return getattr(import_module(module), func)
+    except (ImportError, AttributeError) as exc:
+        raise ValueError(f"Unable to import reader {name}") from exc
+
+
 def show_native(report, output):
     print(f"{report['status']} | {Path(output) / 'Rules.lean'}")
     for claim in report["claims"]:
         print(f"  {claim['status']:12} {claim['kind']:16} {claim['summary']}")
+        if claim["status"] == "unproved" and claim.get("diagnostic"):
+            print(claim["diagnostic"], file=sys.stderr)
     if report["status"] in {"verification_failed", "unproved"}:
         print(report.get("diagnostic") or f"See {Path(output) / 'report.json'}", file=sys.stderr)
         return 2
@@ -36,6 +52,7 @@ def main(argv=None):
         cmd.add_argument("documents", nargs="+")
         cmd.add_argument("-o", "--output", required=True, type=Path)
         if name != "formalize-finite":
+            cmd.add_argument("--reader", metavar="MODULE:FUNCTION", help="custom document reader, e.g. for OCR or tables")
             cmd.add_argument("--checker", choices=("docker","local","none"),
                              default="docker" if name == "analyze" else "none")
         if name == "analyze":
@@ -61,7 +78,7 @@ def main(argv=None):
         if args.cmd in {"formalize", "analyze"}:
             if args.output.exists():
                 raise ValueError(f"{args.output} exists; choose a fresh directory")
-            spec = native.formalize(args.documents)
+            spec = native.formalize(args.documents, reader=load_reader(args.reader))
             question = getattr(args, "question", None)
             proposal = native.investigate(spec, question) if args.cmd == "analyze" else {"claims":[], "notes":[]}
             report = native.project(spec, proposal, args.output, checker=args.checker, repair=chat, question=question)

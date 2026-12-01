@@ -5,7 +5,6 @@ import unittest
 from unittest.mock import patch
 
 from lean_anything import native
-from lean_anything.lean import json_text
 
 EX = Path(__file__).resolve().parents[1] / "examples/native"
 

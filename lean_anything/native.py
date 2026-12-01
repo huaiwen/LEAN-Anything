@@ -1,7 +1,6 @@
 """Open-domain formalization. The model chooses its Lean types, definitions and propositions."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import json
 import re
 import subprocess
 
