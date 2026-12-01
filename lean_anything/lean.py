@@ -23,14 +23,14 @@ def structure(name, fields, collection):
             vals = f"(List.range {len(domain)}).map (fun n => Int.ofNat n + {literal(domain.start)})"
         else:
             vals = "[" + ", ".join(literal(x) for x in domain) + "]"
-        lines.append(f"  let f_{key} ← {vals}")
+        lines.append(f"  let f_{key} ← ({vals} : List {typ[type(domain[0])]})")
     lines.append("  pure ⟨" + ", ".join("f_" + k for k in fields) + "⟩")
     return lines
 
 
 def render(model, findings):
     lines = ["import Std", "", "namespace LeanAnything", "",
-             "set_option maxRecDepth 16384", "set_option maxHeartbeats 8000000", ""]
+             "set_option linter.unusedVariables false", "set_option maxRecDepth 16384", "set_option maxHeartbeats 8000000", ""]
     lines += structure("Context", model.inputs, "inputs") + [""]
     lines += structure("Outcome", model.outputs, "outcomes") + [""]
     lines += [f"def cases : List Context := inputs.filter (fun c => {model.scope.lean(model.inputs)})", ""]
@@ -42,7 +42,8 @@ def render(model, findings):
     lines += [f"def anyActive (c : Context) : Bool := {active}",
               f"def compliant (c : Context) (o : Outcome) : Bool := {valid}", ""]
     for i, f in enumerate(findings, 1):
-        lines += [f"theorem finding_{i}_{f.kind} : {f.statement} := by {f.tactic}", ""]
+        tactic = "decide +kernel" if f.tactic == "decide" else f.tactic
+        lines += [f"theorem finding_{i}_{f.kind} : {f.statement} := by {tactic}", ""]
     return "\n".join(lines + ["end LeanAnything", ""])
 
 
@@ -83,7 +84,7 @@ def export(model, findings, directory, verify=True, query=None):
                 report["lean_version"] = version.stdout.strip()
                 report["status"] = "verified" if result.returncode == 0 else "verification_failed"
                 if result.returncode:
-                    report["diagnostic"] = (result.stdout + result.stderr)[-6000:]
+                    report["diagnostic"] = (result.stdout + result.stderr)[:16000]
             except (OSError, subprocess.SubprocessError) as exc:
                 report.update(status="verification_failed", diagnostic=str(exc))
         (stage / "report.json").write_text(json_text(report), encoding="utf-8")
