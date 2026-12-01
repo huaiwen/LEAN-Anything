@@ -1,0 +1,9 @@
+{
+  "given": true,
+  "claim": [
+    "=",
+    "content",
+    true
+  ],
+  "tactic": "decide"
+}

@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "documents": [
+    {
+      "file": "standard-a.txt",
+      "sha256": "d6dc835e9913059c33543c504a03d4791e77a7ec7359b0cbdbe7ed9e445f2abf",
+      "passages": [
+        {
+          "id": "d1p1",
+          "location": "line 1",
+          "text": "评审标准 A（虚构示例）。评分达到 80 分时，必须采用双人复核。"
+        },
+        {
+          "id": "d1p2",
+          "location": "line 2",
+          "text": "优先事项评分达到 90 分时，必须采用双人复核。"
+        }
+      ]
+    },
+    {
+      "file": "standard-b.txt",
+      "sha256": "e6f0552e7944f69d21528650d0debfbafee4e806cfbd5b0153c65548bc942140",
+      "passages": [
+        {
+          "id": "d2p1",
+          "location": "line 1",
+          "text": "评审标准 B（虚构示例）。评分在 70 至 80 分之间（含两端）时，必须采用单人复核。"
+        }
+      ]
+    }
+  ],
+  "inputs": {
+    "score": {
+      "min": 0,
+      "max": 100
+    },
+    "priority": [
+      false,
+      true
+    ]
+  },
+  "outputs": {
+    "reviewers": [
+      1,
+      2
+    ]
+  },
+  "scope": true,
+  "assumptions": [
+    "两份草案同时生效。评分取 0 至 100 的整数。复核方式只考虑单人和双人。"
+  ],
+  "rules": [
+    {
+      "id": "A80",
+      "when": [
+        ">=",
+        "score",
+        80
+      ],
+      "must": [
+        "=",
+        "reviewers",
+        2
+      ],
+      "evidence": [
+        {
+          "passage": "d1p1",
+          "quote": "评审标准 A（虚构示例）。评分达到 80 分时，必须采用双人复核。"
+        }
+      ]
+    },
+    {
+      "id": "A90",
+      "when": [
+        "and",
+        [
+          "=",
+          "priority",
+          true
+        ],
+        [
+          ">=",
+          "score",
+          90
+        ]
+      ],
+      "must": [
+        "=",
+        "reviewers",
+        2
+      ],
+      "evidence": [
+        {
+          "passage": "d1p2",
+          "quote": "优先事项评分达到 90 分时，必须采用双人复核。"
+        }
+      ]
+    },
+    {
+      "id": "B70",
+      "when": [
+        "and",
+        [
+          ">=",
+          "score",
+          70
+        ],
+        [
+          "<=",
+          "score",
+          80
+        ]
+      ],
+      "must": [
+        "=",
+        "reviewers",
+        1
+      ],
+      "evidence": [
+        {
+          "passage": "d2p1",
+          "quote": "评审标准 B（虚构示例）。评分在 70 至 80 分之间（含两端）时，必须采用单人复核。"
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}

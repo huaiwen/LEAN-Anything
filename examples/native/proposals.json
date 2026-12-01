@@ -1,0 +1,39 @@
+{
+  "claims": [
+    {
+      "name": "boundaryConflict",
+      "kind": "conflict",
+      "summary": "任意复核策略均无法同时满足两份标准。80 分构成冲突见证。",
+      "uses": [
+        "standardA",
+        "standardB"
+      ],
+      "statement": "∀ p : Policy, ¬ (standardA p ∧ standardB p)",
+      "proof": "intro p h\nhave ha := h.1 80 (by decide)\nhave hb := h.2 80 (by decide)\nrw [ha] at hb\ncases hb"
+    },
+    {
+      "name": "priorityFollows",
+      "kind": "implication",
+      "summary": "对任意优先事项集合，一般条款均蕴含优先事项的复核要求。",
+      "uses": [
+        "standardA",
+        "priorityReview"
+      ],
+      "statement": "∀ (p : Policy) (priority : Nat → Prop), standardA p → priorityReview priority p",
+      "proof": "intro p priority ha s _ hs\napply ha\nshow 80 ≤ s\nomega"
+    },
+    {
+      "name": "lowScoreGap",
+      "kind": "gap",
+      "summary": "所有低于 70 分的事项均落在三项条款的适用条件之外。",
+      "uses": [
+        "aApplies",
+        "bApplies",
+        "priorityReview"
+      ],
+      "statement": "∀ (s : Nat) (priority : Nat → Prop), s < 70 → ¬ aApplies s ∧ ¬ bApplies s ∧ ¬ (priority s ∧ 90 ≤ s)",
+      "proof": "intro s priority hs\nunfold aApplies bApplies\nomega"
+    }
+  ],
+  "notes": []
+}

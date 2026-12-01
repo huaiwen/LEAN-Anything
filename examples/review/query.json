@@ -1,0 +1,13 @@
+{
+  "given": [
+    "=",
+    "score",
+    85
+  ],
+  "claim": [
+    "=",
+    "reviewers",
+    2
+  ],
+  "tactic": "decide"
+}

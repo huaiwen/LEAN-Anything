@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "documents": [
+    {
+      "file": "article-17.txt",
+      "sha256": "d443d91446a7d1f3dea424177742e8617d8a4adf1de2c18186bb998843b8ceca",
+      "passages": [
+        {
+          "id": "d1p1",
+          "location": "line 1",
+          "text": "第十七条　十八周岁以上的自然人为成年人。不满十八周岁的自然人为未成年人。"
+        }
+      ],
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html"
+    }
+  ],
+  "inputs": {
+    "age": {
+      "min": 0,
+      "max": 120
+    }
+  },
+  "outputs": {
+    "category": [
+      "adult",
+      "minor"
+    ]
+  },
+  "scope": true,
+  "assumptions": [
+    "对象为自然人。age 表示已满周岁，示例枚举 0 至 120。只建模第十七条的年龄分类。"
+  ],
+  "rules": [
+    {
+      "id": "adult",
+      "when": [
+        ">=",
+        "age",
+        18
+      ],
+      "must": [
+        "=",
+        "category",
+        "adult"
+      ],
+      "evidence": [
+        {
+          "passage": "d1p1",
+          "quote": "十八周岁以上的自然人为成年人。"
+        }
+      ]
+    },
+    {
+      "id": "minor",
+      "when": [
+        "<",
+        "age",
+        18
+      ],
+      "must": [
+        "=",
+        "category",
+        "minor"
+      ],
+      "evidence": [
+        {
+          "passage": "d1p1",
+          "quote": "不满十八周岁的自然人为未成年人。"
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}

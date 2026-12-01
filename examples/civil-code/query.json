@@ -1,0 +1,13 @@
+{
+  "given": [
+    "=",
+    "age",
+    18
+  ],
+  "claim": [
+    "=",
+    "category",
+    "adult"
+  ],
+  "tactic": "decide"
+}

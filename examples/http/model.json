@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "documents": [
+    {
+      "file": "rfc9110.txt",
+      "sha256": "73b19075e9bc164973bdfb98b90f7f721dae2d293d1cc75c9739fce26486bfd3",
+      "passages": [
+        {
+          "id": "d1p1",
+          "location": "line 1",
+          "text": "A 204 response is terminated by the end of the header section; it cannot contain content or trailers."
+        }
+      ],
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.5"
+    }
+  ],
+  "inputs": {
+    "status": [
+      204
+    ]
+  },
+  "outputs": {
+    "content": [
+      false,
+      true
+    ],
+    "trailers": [
+      false,
+      true
+    ]
+  },
+  "scope": true,
+  "assumptions": [
+    "Only status 204 is in scope. content and trailers record presence."
+  ],
+  "rules": [
+    {
+      "id": "noContent",
+      "when": [
+        "=",
+        "status",
+        204
+      ],
+      "must": [
+        "=",
+        "content",
+        false
+      ],
+      "evidence": [
+        {
+          "passage": "d1p1",
+          "quote": "it cannot contain content or trailers."
+        }
+      ]
+    },
+    {
+      "id": "noTrailers",
+      "when": [
+        "=",
+        "status",
+        204
+      ],
+      "must": [
+        "=",
+        "trailers",
+        false
+      ],
+      "evidence": [
+        {
+          "passage": "d1p1",
+          "quote": "it cannot contain content or trailers."
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "passage": "d1p1",
+      "reason": "Wire framing at the end of the header section is outside this model."
+    }
+  ]
+}
