@@ -1,0 +1,16 @@
+{
+  "claims": [
+    {
+      "name": "agePartition",
+      "kind": "consistency",
+      "summary": "任意自然数周岁恰好落入成年人或未成年人一类。",
+      "uses": [
+        "Adult",
+        "Minor"
+      ],
+      "statement": "∀ age : Nat, (Adult age ∨ Minor age) ∧ ¬ (Adult age ∧ Minor age)",
+      "proof": "intro age\nunfold Adult Minor\nomega"
+    }
+  ],
+  "notes": []
+}

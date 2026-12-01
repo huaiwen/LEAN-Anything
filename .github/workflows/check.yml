@@ -24,10 +24,16 @@ jobs:
           python -m unittest discover -s tests -v
           lean-anything replay examples/native --checker local -o out/native
           (cd out/native && lake build && lake env lean Proofs/boundaryConflict.lean)
+          lean-anything replay examples/civil-code/native --checker local -o out/civil-code-native
+          lean-anything replay examples/http/native --checker local -o out/http-native
           for sample in review civil-code http; do
             lean-anything audit "examples/$sample/model.json" -o "out/$sample-audit"
             lean-anything ask "examples/$sample/model.json" --query "examples/$sample/query.json" -o "out/$sample-query"
           done
+      - name: Verify the isolated default checker
+        run: |
+          docker build -f Dockerfile.checker -t lean-anything-checker:4.19.0 .
+          lean-anything replay examples/http/native -o out/isolated
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,0 +1,49 @@
+{
+  "format": "lean-anything/native-v1",
+  "documents": [
+    {
+      "file": "rfc9110.txt",
+      "sha256": "73b19075e9bc164973bdfb98b90f7f721dae2d293d1cc75c9739fce26486bfd3",
+      "passages": [
+        {
+          "id": "d1p1",
+          "location": "line 1",
+          "text": "A 204 response is terminated by the end of the header section; it cannot contain content or trailers."
+        }
+      ],
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.5"
+    }
+  ],
+  "declarations": [
+    {
+      "name": "Response",
+      "code": "structure Response where\n  status : Nat\n  hasContent : Bool\n  hasTrailers : Bool"
+    },
+    {
+      "name": "Conforms204",
+      "code": "def Conforms204 (r : Response) : Prop :=\n  r.status = 204 → r.hasContent = false ∧ r.hasTrailers = false"
+    }
+  ],
+  "coverage": [
+    {
+      "passage": "d1p1",
+      "quote": "it cannot contain content or trailers.",
+      "symbols": [
+        "Response",
+        "Conforms204"
+      ],
+      "note": "Body and trailer presence for status 204.",
+      "status": "modeled"
+    },
+    {
+      "passage": "d1p1",
+      "quote": "terminated by the end of the header section",
+      "symbols": [],
+      "note": "Byte-level message framing is outside the response abstraction.",
+      "status": "unresolved"
+    }
+  ],
+  "assumptions": [
+    "The status field ranges over Nat. The RFC clause constrains only status 204. Content and trailer presence are Boolean."
+  ]
+}

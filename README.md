@@ -35,6 +35,8 @@ lean-anything replay examples/native --checker local -o out/demo
 
 This replays the included specification and three proof scripts without a model account. Each report links a claim to the Lean file and named definitions. The model maps those definitions to exact source quotations.
 
+Two further native projects work directly with published rules. The Civil Code example proves that the two age categories form a disjoint and exhaustive partition for **every** natural-number age. The HTTP example proves the trailer restriction for **every** conforming 204 response and constructs a response satisfying the modeled requirements. [Civil Code, Article 17](examples/civil-code/native) · [RFC 9110, §15.3.5](examples/http/native)
+
 ## Analyze your documents
 
 Configure a local or hosted endpoint implementing Chat Completions. For PDF text extraction install the optional dependency with `python -m pip install '.[pdf]'`. Build the verification image once for generated native Lean.

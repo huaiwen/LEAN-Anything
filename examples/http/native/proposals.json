@@ -1,0 +1,27 @@
+{
+  "claims": [
+    {
+      "name": "noTrailersOn204",
+      "kind": "implication",
+      "summary": "Every conforming 204 response has no trailers.",
+      "uses": [
+        "Response",
+        "Conforms204"
+      ],
+      "statement": "∀ r : Response, Conforms204 r → r.status = 204 → r.hasTrailers = false",
+      "proof": "intro r conform status\nexact (conform status).2"
+    },
+    {
+      "name": "empty204Witness",
+      "kind": "consistency",
+      "summary": "A response with status 204, no content and no trailers satisfies the modeled requirements.",
+      "uses": [
+        "Response",
+        "Conforms204"
+      ],
+      "statement": "∃ r : Response, r.status = 204 ∧ Conforms204 r",
+      "proof": "exact ⟨⟨204, false, false⟩, rfl, fun _ => ⟨rfl, rfl⟩⟩"
+    }
+  ],
+  "notes": []
+}

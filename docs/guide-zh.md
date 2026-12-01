@@ -30,6 +30,8 @@ lean-anything ask out/rules --question '两个条款同时适用时，能否找�
 | 《民法典》第十七条 | 已满 18 周岁时，模型是否必然将该自然人分类为成年人？ | `lean-anything ask examples/civil-code/model.json --query examples/civil-code/query.json -o out/age` |
 | RFC 9110 §15.3.5 | “204 响应必须包含内容”能否被符合规范的响应推翻？ | `lean-anything ask examples/http/model.json --query examples/http/query.json -o out/http` |
 
+使用 `lean-anything replay examples/civil-code/native --checker local -o out/age-unbounded` 可证明任意自然数年龄恰好落入一类。将示例路径换为 `examples/http/native` 可证明所有符合模型的 204 响应均无尾部字段，并构造一个满足该条款的响应。
+
 《民法典》示例保留两句原文及各自对应的年龄条件。HTTP 示例保留规范引文，把消息体、尾部字段以及尚未建模的报文边界逐项记录。[《民法典》官方文本](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html) · [RFC 9110 §15.3.5](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.5)
 
 ## 对有限决策空间穷举
